@@ -1,0 +1,421 @@
+/* A decision card's body. */
+
+.quiet,
+.prose,
+.points,
+.sides,
+.error {
+	margin: 0;
+	overflow-wrap: anywhere;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.quiet,
+.prose,
+.points {
+	color: var(--semantic-color-text-secondary);
+}
+
+.quiet {
+	white-space: pre-wrap;
+}
+
+/* The card's small print in the interface's typeface, as the mockup had it: Markdown's own is the larger prose. */
+.prose {
+	--semantic-typography-prose-primary: var(--semantic-typography-ui-secondary);
+	--semantic-typography-prose-primary-font-family: var(--semantic-typography-ui-secondary-font-family);
+}
+
+.prose :is(p, ul, ol, li) {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+/* A short piece of code stays whole; one longer than the line still breaks. */
+.prose code {
+	display: inline-block;
+	max-inline-size: 100%;
+}
+
+.prose a {
+	font: inherit;
+}
+
+.prose p {
+	margin: 0;
+}
+
+.prose p + p {
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+}
+
+.prose strong {
+	color: var(--semantic-color-text-primary);
+}
+
+.points {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding-inline-start: var(--semantic-dimension-size-x-small);
+}
+
+.error {
+	color: var(--semantic-color-text-negative);
+}
+
+.trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-block-size: var(--semantic-dimension-size-medium);
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.trigger:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+}
+
+.trigger::before {
+	content: "";
+	inline-size: 6px;
+	block-size: 6px;
+	margin-inline: 3px;
+	border: solid currentColor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: translateX(-1px) rotate(-45deg);
+}
+
+.trigger[data-panel-open]::before {
+	transform: translateY(-2px) rotate(45deg);
+}
+
+/* A card stands out from the conversation, and each question from the card: a card is raised over the conversation, its
+   questions are set into it as panels. A sheet already is a surface of its own, so there the panels are what is raised.
+   `--inset` is the ground for what an agent attached, wherever it stands. */
+.form {
+	--panel: var(--semantic-color-background-fill-secondary);
+	--panel-inset: var(--semantic-color-background-canvas);
+	--inset: var(--panel);
+}
+
+/* The card around the form is Pi's, marked by `CardIcon`. Unmarked, it has its thin outline alone and the panels are a
+   sheet's. Both marks, to outweigh Pi's own outline. */
+[data-reveal-border][data-decision-card] {
+	border-color: var(--semantic-color-border-primary);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+[data-decision-card] > .form {
+	--panel: var(--semantic-color-background-canvas);
+	--panel-inset: var(--semantic-color-background-fill-secondary);
+}
+
+/* A question with its answer: the question quiet, the answer loud, the note set in under it. */
+.answered {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	margin-block-start: var(--semantic-dimension-space-padding-large);
+	padding-block-start: var(--semantic-dimension-space-padding-large);
+}
+
+.question {
+	--inset: var(--panel-inset);
+	padding: var(--semantic-dimension-space-padding-x-large);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--panel);
+}
+
+.question {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* The heading above is the question: its options belong to that, not to a panel of their own. */
+.question[data-headed] {
+	--inset: var(--panel);
+	padding: 0;
+	background: none;
+}
+
+@media (max-width: 600px) {
+	.question:not([data-headed]) {
+		padding: var(--semantic-dimension-space-padding-large);
+	}
+}
+
+.ask {
+	margin: 0;
+	overflow-wrap: anywhere;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.option {
+	background: var(--semantic-color-background-canvas);
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.option[data-on] {
+	border-color: var(--semantic-color-border-information);
+	background: var(--semantic-color-background-fill-secondary-information);
+}
+
+.row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-medium);
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small) var(--semantic-dimension-space-gap-small);
+}
+
+.sides {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	margin-block-start: var(--semantic-dimension-space-gap-x-small);
+	padding: 0;
+	list-style: none;
+}
+
+.sides > li {
+	display: grid;
+	grid-template-columns: 1rem minmax(0, 1fr);
+}
+
+.sides > li[data-quiet] {
+	color: var(--semantic-color-text-secondary);
+}
+
+.otherText {
+	padding: 0 var(--semantic-dimension-space-padding-medium) var(--semantic-dimension-space-padding-medium);
+}
+
+.note {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+}
+
+/* Set off from the ground it is on. */
+.note > textarea {
+	background: var(--inset);
+}
+
+.picked {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--semantic-dimension-space-gap-x-small) var(--semantic-dimension-space-gap-small);
+	margin: 0;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+/* How it was picked: beside the answer, and quieter than it. */
+.how {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.picks {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.picks > li {
+	position: relative;
+	padding-inline-start: 22px;
+}
+
+.picks > li::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 0.6em;
+	inset-inline-start: 5px;
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 50%;
+	background: var(--semantic-color-text-secondary);
+}
+
+.noteText {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	margin-block-start: var(--semantic-dimension-space-gap-x-small);
+	margin-inline-start: 2px;
+	padding-inline-start: var(--semantic-dimension-space-padding-large);
+	border-inline-start: 2px solid var(--semantic-color-border-primary);
+}
+
+/* Under several answers it is about all of them, so it keeps clear of the last. */
+.answered[data-several] > .noteText {
+	margin-block-start: var(--semantic-dimension-space-padding-large);
+}
+
+.noteText > p {
+	margin: 0;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-primary);
+}
+
+.noteName {
+	font: var(--semantic-typography-ui-tertiary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	color: var(--semantic-color-text-secondary);
+}
+
+.view {
+	min-block-size: 28px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+/* At a card's end, its room to press reaches into the card's padding. */
+.form > .view:last-child {
+	margin-block: -4px;
+}
+
+/* Its room, before the card is read. */
+.view[hidden] {
+	display: block;
+	visibility: hidden;
+}
+
+.view:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+}
+
+.row[data-still] {
+	cursor: default;
+}
+
+.mark {
+	display: contents;
+}
+
+.words {
+	white-space: pre-wrap;
+}
+
+.reply {
+	inline-size: 30rem;
+	max-inline-size: 100%;
+}
+
+.replyHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	/* The link's room to press reaches into the bubble's padding, so the line stands as close as any text. */
+	margin-block: -4px;
+}
+
+@media (pointer: coarse) {
+	.replyHead,
+	.form > .view:last-child {
+		margin-block: -10px;
+	}
+}
+
+.state {
+	display: inline-flex;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.state[data-answered] {
+	color: var(--semantic-color-text-positive);
+}
+
+.replyTitle {
+	margin: var(--semantic-dimension-space-gap-small) 0 0;
+	overflow-wrap: anywhere;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+/* Nothing was answered: the title is what the message says. */
+.reply:not([data-decision-reply="resolved"]) > .replyTitle {
+	color: var(--semantic-color-text-primary);
+}
+
+.footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* Decline takes effect at once: room enough that a press meant for Send never lands on it. */
+.actions {
+	display: flex;
+	gap: 1rem;
+	margin-inline-start: auto;
+}
+
+.addNote {
+	min-block-size: 28px;
+}
+
+/* Every button answers a press, as Pi's own do. */
+.trigger:active,
+.view:active {
+	opacity: 0.6;
+}
+
+.row:not([data-still]):active {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+/* A finger needs 44px. */
+@media (pointer: coarse) {
+	.row {
+		padding-block: 10px;
+	}
+
+	.trigger,
+	.view,
+	.actions > button,
+	.addNote {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+	}
+}
+
+.icon {
+	display: grid;
+}
+
+.icon > svg {
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+}

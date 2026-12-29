@@ -1,0 +1,368 @@
+/* What an agent attached to a card or a question. */
+
+.attachment {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	margin: 0;
+}
+
+.caption,
+.place,
+.label {
+	margin: 0;
+	overflow-wrap: anywhere;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.label {
+	margin-block-end: var(--semantic-dimension-space-gap-x-small);
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.sides {
+	justify-self: start;
+	/* Pressed quickly, it never zooms the page. */
+	touch-action: manipulation;
+}
+
+.frame {
+	position: relative;
+}
+
+.picture {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--inset);
+}
+
+.frame > .picture {
+	inline-size: 100%;
+}
+
+button.picture {
+	cursor: zoom-in;
+}
+
+/* The whole picture behind the card's window on it. */
+.whole {
+	position: absolute;
+}
+
+.whole > img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+/* The picture's edge, over it: a dark screenshot on a dark card still has one. */
+.picture::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.picture:focus-visible,
+.step:focus-visible,
+.lines:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.stack {
+	display: grid;
+}
+
+.stack > * {
+	grid-area: 1 / 1;
+	min-inline-size: 0;
+}
+
+.stack > [data-hidden] {
+	visibility: hidden;
+}
+
+.variants {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.steps {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+}
+
+.strip {
+	display: flex;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--inset);
+}
+
+.slide {
+	display: grid;
+	flex: 0 0 100%;
+	place-items: center;
+	box-sizing: border-box;
+	min-inline-size: 0;
+	padding: var(--semantic-dimension-space-padding-medium);
+	scroll-snap-align: center;
+}
+
+.step {
+	display: grid;
+	place-items: center;
+	inline-size: 44px;
+	block-size: 44px;
+	padding: 0;
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: 50%;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+	cursor: pointer;
+}
+
+.step[aria-disabled="true"] {
+	color: var(--semantic-color-text-disabled, var(--semantic-color-text-secondary));
+	cursor: default;
+	opacity: 0.4;
+}
+
+/* Every button answers a press, as Pi's own do. */
+.step:active:not([aria-disabled="true"]) {
+	background: linear-gradient(
+			var(--semantic-color-background-fill-ghost-neutral-active),
+			var(--semantic-color-background-fill-ghost-neutral-active)
+		)
+		var(--semantic-color-background-canvas);
+}
+
+button.picture:active {
+	opacity: 0.8;
+}
+
+.sides > button:active {
+	opacity: 0.6;
+}
+
+/* A finger needs 44px. */
+@media (pointer: coarse) {
+	/* As small as it looks, 44px to press: from the text above it to the picture. */
+	.sides > button {
+		position: relative;
+	}
+
+	.sides > button::after {
+		content: "";
+		position: absolute;
+		inset: -8px -4px;
+	}
+
+	.missing button {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+	}
+}
+
+.place {
+	text-align: center;
+}
+
+.dots {
+	display: flex;
+	justify-content: center;
+	gap: 7px;
+	margin-block-start: var(--semantic-dimension-space-gap-x-small);
+}
+
+.dots > span {
+	inline-size: 7px;
+	block-size: 7px;
+	border-radius: 50%;
+	background: var(--semantic-color-border-primary);
+}
+
+.dots > [data-on] {
+	background: var(--semantic-color-text-primary);
+}
+
+/* A picture that isn't there keeps its room; that it loads is said once it takes a while. */
+.missing {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: center;
+}
+
+.picture[data-decision-missing] {
+	min-block-size: 5.5rem;
+	min-inline-size: min(100%, 14rem);
+}
+
+[data-decision-missing="loading"] > .missing {
+	animation: late 1s step-end both;
+}
+
+@keyframes late {
+	from {
+		visibility: hidden;
+	}
+}
+
+/* Opaque by itself: inside another sheet the viewer draws no backdrop. */
+.viewer {
+	background: var(--semantic-color-background-media, #000);
+}
+
+.viewerName {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-small);
+	max-inline-size: calc(100vw - 9rem);
+}
+
+.viewerName > :first-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.table :is(th, td) {
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.table th {
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.table thead th {
+	color: var(--semantic-color-text-secondary);
+}
+
+.diff {
+	overflow: hidden;
+	background: var(--inset);
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.diffName {
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-large);
+	overflow-wrap: anywhere;
+	border-block-end: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.lines {
+	max-block-size: 26rem;
+	overflow: auto;
+	font: var(--semantic-typography-code-secondary);
+	tab-size: 2;
+}
+
+.lines:focus-visible {
+	outline-offset: -2px;
+}
+
+/* A long one fades at the edge that has more; one that fits has no timeline, and no fade. */
+@property --more-above {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --more-below {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+	.lines {
+		mask-image: linear-gradient(
+			transparent,
+			#000 var(--more-above),
+			#000 calc(100% - var(--more-below)),
+			transparent
+		);
+		animation: more linear both;
+		animation-timeline: scroll(self);
+	}
+}
+
+@keyframes more {
+	0% {
+		--more-above: 0px;
+		--more-below: 3rem;
+	}
+
+	10% {
+		--more-above: 3rem;
+	}
+
+	90% {
+		--more-below: 3rem;
+	}
+
+	100% {
+		--more-above: 3rem;
+		--more-below: 0px;
+	}
+}
+
+.line {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: 2ch minmax(0, 1fr);
+	min-block-size: 1lh;
+	padding-inline: var(--semantic-dimension-space-padding-large);
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.line[data-sign="+"] {
+	background: var(--semantic-color-background-fill-secondary-positive);
+}
+
+.line[data-sign="-"] {
+	background: var(--semantic-color-background-fill-secondary-negative);
+}
+
+.line[data-sign="@"] {
+	color: var(--semantic-color-text-secondary);
+}
+
+.line[data-sign="+"] > .sign {
+	color: var(--semantic-color-text-positive);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.line[data-sign="-"] > .sign {
+	color: var(--semantic-color-text-negative);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
