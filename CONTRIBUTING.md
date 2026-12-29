@@ -13,6 +13,7 @@ npm install --ignore-scripts
 npm run format   # writes the formatting
 npm run check    # types, lint and Pi Roam's plugin check
 npm test         # starts real Pi servers and a browser of its own; your Pi is not touched
+npm test -- test/cards.test.ts   # one file
 ```
 
 To try a change in your own Pi, remove the installed copy, as two plugins can't have the same name, and add your folder:
